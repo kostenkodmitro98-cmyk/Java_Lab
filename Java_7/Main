@@ -1,0 +1,43 @@
+import java.util.Arrays;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Введіть кількість рядків: ");
+        int n = Integer.parseInt(scanner.nextLine());
+
+        if (n <= 0) {
+            System.out.println("Кількість рядків має бути більшою за 0");
+            return;
+        }
+
+        String[] strings = new String[n];
+
+        for (int i = 0; i < n; i++) {
+            System.out.print("Рядок " + (i + 1) + ": ");
+            strings[i] = scanner.nextLine();
+        }
+
+        double average = Arrays.stream(strings)
+                .mapToInt(s -> s.length())
+                .average()
+                .orElse(0);
+
+        String[] shorter = Arrays.stream(strings)
+                .filter(s -> s.length() < average)
+                .toArray(String[]::new);
+
+        String[] longer = Arrays.stream(strings)
+                .filter(s -> s.length() > average)
+                .toArray(String[]::new);
+
+        System.out.println("\nПочатковий масив: " + Arrays.toString(strings));
+        System.out.println("Середня довжина: " + average);
+        System.out.println("Рядки, менші за середню: " + Arrays.toString(shorter));
+        System.out.println("Рядки, більші за середню: " + Arrays.toString(longer));
+
+        scanner.close();
+    }
+}
