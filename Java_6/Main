@@ -1,0 +1,114 @@
+import java.util.HashMap;
+import java.util.Scanner;
+
+class Translator {
+    private HashMap<String, String> dictionary = new HashMap<>();
+
+    public void addWord(String english, String ukrainian) {
+        dictionary.put(english.toLowerCase(), ukrainian.toLowerCase());
+    }
+
+    public String translate(String phrase) {
+        String[] words = phrase.split(" ");
+        StringBuilder result = new StringBuilder();
+
+        for (String word : words) {
+            String cleanWord = word.toLowerCase().replaceAll("[^a-z]", "");
+            String translation = dictionary.get(cleanWord);
+
+            if (translation != null) {
+                String translatedWord = word.replace(cleanWord, translation);
+                result.append(translatedWord);
+            } else {
+                result.append(word);
+            }
+
+            result.append(" ");
+        }
+
+        return result.toString().trim();
+    }
+
+    public void showDictionary() {
+        System.out.println("\nСловник:");
+
+        for (String word : dictionary.keySet()) {
+            System.out.println(word + " - " + dictionary.get(word));
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        Translator translator = new Translator();
+
+        translator.addWord("hello", "привіт");
+        translator.addWord("world", "світ");
+        translator.addWord("cat", "кіт");
+        translator.addWord("dog", "собака");
+        translator.addWord("book", "книга");
+        translator.addWord("student", "студент");
+        translator.addWord("university", "університет");
+        translator.addWord("computer", "комп'ютер");
+        translator.addWord("java", "джава");
+        translator.addWord("programming", "програмування");
+        translator.addWord("language", "мова");
+        translator.addWord("good", "хороший");
+        translator.addWord("morning", "ранок");
+        translator.addWord("my", "мій");
+        translator.addWord("name", "ім'я");
+        translator.addWord("is", "є");
+        translator.addWord("I", "я");
+        translator.addWord("love", "люблю");
+        translator.addWord("learning", "вивчення");
+        translator.addWord("and", "і");
+
+        while (true) {
+            System.out.println("\n--- МЕНЮ ---");
+            System.out.println("1. Перекласти фразу");
+            System.out.println("2. Додати слово");
+            System.out.println("3. Показати словник");
+            System.out.println("0. Вихід");
+            System.out.print("Вибір: ");
+
+            String choice = scanner.nextLine();
+
+            switch (choice) {
+                case "1":
+                    System.out.print("Введіть фразу англійською: ");
+                    String phrase = scanner.nextLine();
+
+                    System.out.println("Переклад: " + translator.translate(phrase));
+                    break;
+
+                case "2":
+                    System.out.print("Англійське слово: ");
+                    String english = scanner.nextLine();
+
+                    System.out.print("Український переклад: ");
+                    String ukrainian = scanner.nextLine();
+
+                    if (english.isEmpty() || ukrainian.isEmpty()) {
+                        System.out.println("Слова не можуть бути порожніми");
+                    } else {
+                        translator.addWord(english, ukrainian);
+                        System.out.println("Слово додано до словника");
+                    }
+                    break;
+
+                case "3":
+                    translator.showDictionary();
+                    break;
+
+                case "0":
+                    System.out.println("Програму завершено");
+                    scanner.close();
+                    return;
+
+                default:
+                    System.out.println("Неправильний пункт меню");
+            }
+        }
+    }
+}
