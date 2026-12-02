@@ -1,4 +1,3 @@
-
 import java.util.concurrent.atomic.AtomicInteger;
 
 class RingBuffer {
